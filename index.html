@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REASONS TO LOVE YOU EVEN MORE EVERYDAY</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="container">
+        <!-- Daily View -->
+        <section id="daily-view" class="view active">
+            <header>
+                <div class="subtitle">REASONS TO LOVE YOU EVEN MORE EVERYDAY</div>
+            </header>
+
+            <div id="reason-container" class="reason-display fade-in">
+                <!-- Reason text will be injected here -->
+                <h1 id="current-reason">Loading...</h1>
+            </div>
+
+            <div class="controls">
+                <button id="btn-another" class="btn secondary">Show me another</button>
+                <button id="btn-view-all" class="btn primary">View All Reasons</button>
+            </div>
+        </section>
+
+        <!-- Archive View (Infinite Scroll) -->
+        <section id="archive-view" class="view hidden">
+            <header>
+                <button id="btn-back" class="btn-text">&larr; Back to Daily Reason</button>
+                <h2>All Reasons</h2>
+            </header>
+
+            <div id="reasons-list" class="reasons-grid">
+                <!-- All reasons will be injected here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- 
+    To change the number of reasons:
+    1. Update the `reasons.json` file with more objects.
+    2. The script will automatically handle any number of items.
+    3. Ensure IDs are unique if used for tracking, though the index is primarily used for the daily logic.
+    -->
+
+    <script src="script.js"></script>
+</body>
+
+</html>

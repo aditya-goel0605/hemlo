@@ -1,0 +1,241 @@
+:root {
+    --bg-color: #fce4ec;
+    /* Fallback baby pink */
+    --text-color: #2c3e50;
+    --accent-color: #d81b60;
+    /* Slightly deeper pink for contrast */
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Lato', sans-serif;
+    --transition-speed: 0.5s;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: linear-gradient(-45deg, #ffe0e9, #fad0c4, #ffd1ff, #f3e7e9);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: var(--text-color);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    height: 100vh;
+    overflow-x: hidden;
+}
+
+@keyframes gradientBG {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Typography */
+h1 {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 2rem;
+    font-style: italic;
+}
+
+@media (min-width: 768px) {
+    h1 {
+        font-size: 4.5rem;
+    }
+}
+
+h2 {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    color: var(--accent-color);
+}
+
+.subtitle {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 0.9rem;
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+}
+
+/* Layout */
+.container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    padding: 2rem;
+}
+
+.view {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 100%;
+    transition: opacity var(--transition-speed) ease, transform var(--transition-speed) ease;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.view.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(20px);
+    z-index: 0;
+}
+
+.view.active {
+    opacity: 1;
+    pointer-events: all;
+    transform: translateY(0);
+    z-index: 1;
+}
+
+/* Daily View Specifics */
+#daily-view {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.reason-display {
+    max-width: 800px;
+    margin: 2rem auto;
+}
+
+/* Archive View Specifics */
+#archive-view {
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 4rem;
+    overflow-y: auto;
+}
+
+.reasons-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    max-width: 800px;
+    width: 100%;
+    padding-bottom: 4rem;
+}
+
+.grid-item {
+    text-align: center;
+    padding: 2rem;
+    border-bottom: 1px solid rgba(224, 166, 170, 0.3);
+}
+
+.grid-item:last-child {
+    border-bottom: none;
+}
+
+.reason-number {
+    font-family: var(--font-body);
+    color: var(--accent-color);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.reason-text {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+}
+
+/* Buttons */
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+@media (min-width: 768px) {
+    .controls {
+        flex-direction: row;
+        gap: 2rem;
+    }
+}
+
+.btn {
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 50px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn.primary {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+.btn.primary:hover {
+    background-color: #d08e93;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(224, 166, 170, 0.4);
+}
+
+.btn.secondary {
+    background-color: transparent;
+    border: 2px solid var(--accent-color);
+    color: var(--accent-color);
+}
+
+.btn.secondary:hover {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+.btn-text {
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    cursor: pointer;
+    margin-bottom: 2rem;
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+    align-self: flex-start;
+}
+
+.btn-text:hover {
+    opacity: 1;
+}
+
+/* Animations */
+.fade-in {
+    animation: fadeIn 1.5s ease forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
